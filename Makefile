@@ -28,6 +28,7 @@ INPUT_CSS        := $(WEB_DIR)/input.css
 HTML_FILES       := $(shell find $(WEB_DIR) -name "*.html")
 TAILWIND_VERSION := 4.1.11
 TAILWIND_CLI_VERSION := 4.1.11
+REDOCLY_CLI_VERSION := 2.49.1
 
 .PHONY: all build assets docs sdk clean
 all: build
@@ -107,8 +108,8 @@ define render_docs
       -e NODE_NO_WARNINGS=1 \
       -e npm_config_loglevel=error \
       node \
-      sh -c "npx --yes --quiet @redocly/cli bundle $(1) --output $(2) && \
-             npx --yes --quiet @redocly/cli build-docs $(2) --output $(3)"
+      sh -c "npx --yes --quiet @redocly/cli@$(REDOCLY_CLI_VERSION) bundle $(1) --output $(2) && \
+             npx --yes --quiet @redocly/cli@$(REDOCLY_CLI_VERSION) build-docs $(2) --output $(3)"
 endef
 
 clean:
